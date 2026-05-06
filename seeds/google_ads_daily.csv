@@ -1,0 +1,7 @@
+segments_date,customer_id,campaign_id,campaign_name,advertising_channel_type,bidding_strategy_type,cost_micros,impressions,clicks,conversions,view_through_conversions
+2026-04-01,google_streaming,GOOG-C101,Paramount Plus Sports Search,SEARCH,MAXIMIZE_CONVERSIONS,2240500000,185000,9650,412,38
+2026-04-02,google_streaming,GOOG-C101,Paramount Plus Sports Search,SEARCH,MAXIMIZE_CONVERSIONS,2380750000,191500,10025,430,41
+2026-04-03,google_streaming,GOOG-C101,Paramount Plus Sports Search,SEARCH,MAXIMIZE_CONVERSIONS,2415000000,194250,10140,438,44
+2026-04-01,google_streaming,GOOG-C102,Showtime Bundle YouTube,VIDEO,TARGET_CPA,1680250000,512000,6420,188,96
+2026-04-02,google_streaming,GOOG-C102,Showtime Bundle YouTube,VIDEO,TARGET_CPA,1724500000,525500,6515,195,103
+2026-04-03,google_streaming,GOOG-C102,Showtime Bundle YouTube,VIDEO,TARGET_CPA,1718000000,521100,6498,191,101

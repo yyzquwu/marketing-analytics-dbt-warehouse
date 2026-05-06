@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: raw_paid_media
+    description: Platform-style paid media exports loaded as dbt seeds.
+    tables:
+      - name: meta_ads_daily
+        description: Sample Meta Ads daily campaign performance.
+      - name: google_ads_daily
+        description: Sample Google Ads daily campaign performance.
+      - name: tiktok_ads_daily
+        description: Sample TikTok Ads daily campaign performance.
+      - name: campaign_budget
+        description: Campaign budget and business metadata.
+

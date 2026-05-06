@@ -1,0 +1,7 @@
+platform,campaign_id,business_unit,campaign_start_date,campaign_end_date,total_budget_usd,primary_kpi,target_cpa_usd
+meta,META-C001,Paramount+,2026-04-01,2026-04-30,42000,subscriptions,9.50
+meta,META-C002,Pluto TV,2026-04-01,2026-04-30,26000,awareness,18.00
+google_ads,GOOG-C101,Paramount+,2026-04-01,2026-04-30,70000,subscriptions,6.00
+google_ads,GOOG-C102,SHOWTIME,2026-04-01,2026-04-30,52000,bundle_signups,9.00
+tiktok,TT-C201,Paramount+,2026-04-01,2026-04-30,30000,app_installs,8.00
+tiktok,TT-C202,Pluto TV,2026-04-01,2026-04-30,18000,reach,16.00

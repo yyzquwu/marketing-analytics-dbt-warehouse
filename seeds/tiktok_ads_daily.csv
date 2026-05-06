@@ -1,0 +1,7 @@
+stat_time_day,advertiser_id,campaign_id,campaign_name,placement_type,objective_type,spend,impressions,clicks,conversion,likes,shares
+2026-04-01,tiktok_streaming,TT-C201,Teen Drama Launch TikTok,PLACEMENT_TIKTOK,APP_PROMOTION,760.42,164000,3390,96,1280,244
+2026-04-02,tiktok_streaming,TT-C201,Teen Drama Launch TikTok,PLACEMENT_TIKTOK,APP_PROMOTION,810.10,171500,3525,104,1342,261
+2026-04-03,tiktok_streaming,TT-C201,Teen Drama Launch TikTok,PLACEMENT_TIKTOK,APP_PROMOTION,1205.70,213000,4990,148,1825,355
+2026-04-01,tiktok_streaming,TT-C202,Reality Show Clip Boost,PLACEMENT_TIKTOK,REACH,515.00,142500,2015,37,910,188
+2026-04-02,tiktok_streaming,TT-C202,Reality Show Clip Boost,PLACEMENT_TIKTOK,REACH,532.80,148000,2088,42,936,191
+2026-04-03,tiktok_streaming,TT-C202,Reality Show Clip Boost,PLACEMENT_TIKTOK,REACH,548.75,151300,2110,39,948,204

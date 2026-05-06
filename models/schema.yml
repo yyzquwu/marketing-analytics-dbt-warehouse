@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: stg_meta_ads
+    description: Standardized Meta Ads campaign performance.
+    columns:
+      - name: report_date
+        tests: [not_null]
+      - name: platform
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['meta']
+      - name: campaign_id
+        tests: [not_null]
+
+  - name: stg_google_ads
+    description: Standardized Google Ads campaign performance.
+    columns:
+      - name: report_date
+        tests: [not_null]
+      - name: platform
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['google_ads']
+      - name: campaign_id
+        tests: [not_null]
+
+  - name: stg_tiktok_ads
+    description: Standardized TikTok Ads campaign performance.
+    columns:
+      - name: report_date
+        tests: [not_null]
+      - name: platform
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['tiktok']
+      - name: campaign_id
+        tests: [not_null]
+
+  - name: fact_paid_media_daily
+    description: Unified daily paid media performance across platforms.
+    tests:
+      - unique:
+          arguments:
+            column_name: "platform || '-' || campaign_id || '-' || cast(report_date as varchar)"
+    columns:
+      - name: report_date
+        tests: [not_null]
+      - name: platform
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['meta', 'google_ads', 'tiktok']
+      - name: campaign_id
+        tests: [not_null]
+      - name: spend_usd
+        tests: [not_null]
+      - name: impressions
+        tests: [not_null]
+      - name: clicks
+        tests: [not_null]
+      - name: conversions
+        tests: [not_null]
+
+  - name: dim_campaign
+    description: Campaign dimension derived from unified performance data.
+    tests:
+      - unique:
+          arguments:
+            column_name: "platform || '-' || campaign_id"
+    columns:
+      - name: platform
+        tests: [not_null]
+      - name: campaign_id
+        tests: [not_null]
+
+  - name: mart_campaign_performance
+    description: Analyst-ready campaign reporting mart with pacing and efficiency metrics.
+    columns:
+      - name: report_date
+        tests: [not_null]
+      - name: business_unit
+        tests: [not_null]
+      - name: cpa_status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['no_conversions', 'at_or_below_target', 'above_target']

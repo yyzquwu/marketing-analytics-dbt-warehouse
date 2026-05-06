@@ -1,0 +1,34 @@
+name: marketing_analytics_dbt_warehouse
+version: 1.0.0
+config-version: 2
+
+profile: marketing_analytics_dbt_warehouse
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  marketing_analytics_dbt_warehouse:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+seeds:
+  marketing_analytics_dbt_warehouse:
+    +quote_columns: false
+    google_ads_daily:
+      +column_types:
+        cost_micros: bigint
+        impressions: bigint
+        clicks: bigint
+        conversions: bigint
+        view_through_conversions: bigint

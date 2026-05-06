@@ -1,0 +1,7 @@
+date,account_id,campaign_id,campaign_name,adset_id,objective,spend_usd,impressions,clicks,conversions,video_views
+2026-04-01,act_meta_streaming,META-C001,Paramount Plus Sports Push,META-AS01,subscriptions,1250.25,245000,3821,143,92800
+2026-04-02,act_meta_streaming,META-C001,Paramount Plus Sports Push,META-AS01,subscriptions,1325.40,251200,3940,151,94750
+2026-04-03,act_meta_streaming,META-C001,Paramount Plus Sports Push,META-AS01,subscriptions,1410.00,262500,4120,155,96300
+2026-04-01,act_meta_streaming,META-C002,Pluto TV Movie Night,META-AS04,awareness,880.10,198400,2184,41,117500
+2026-04-02,act_meta_streaming,META-C002,Pluto TV Movie Night,META-AS04,awareness,902.33,205100,2275,45,122430
+2026-04-03,act_meta_streaming,META-C002,Pluto TV Movie Night,META-AS04,awareness,875.50,202900,2211,43,119820
