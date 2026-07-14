@@ -99,6 +99,4 @@ That file is not required for the core dbt run, because the default demo uses ti
 
 This warehouse helps marketing analysts trust campaign performance reporting by making platform-specific data consistent, testable, and easy to investigate when anomalies appear.
 
-## How I Would Explain This In An Interview
 
-> I built this to mirror the transformation layer behind a streaming marketing analytics team. The goal is not just to calculate CTR or ROAS, but to make paid media data reliable enough for weekly spend decisions, campaign pacing reviews, and downstream BI dashboards.
