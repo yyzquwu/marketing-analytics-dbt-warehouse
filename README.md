@@ -1,102 +1,60 @@
-# Marketing Analytics dbt Warehouse
+# Paid media reporting with dbt and DuckDB
 
-Portfolio project for a Marketing Data Operations Analyst role supporting paid media reporting for a streaming business.
+I built this warehouse to track how much of a campaign's budget we've spent so far and what we paid per conversion each day.
 
-This repo demonstrates how raw platform-specific campaign exports from Meta, Google, and TikTok can be standardized into a trusted reporting layer for marketing analysts.
+The sample covers six campaigns across Meta, Google Ads, and TikTok over three days. Each platform has its own CSV format. I use dbt to standardize the exports, check for duplicate campaign days, and join daily performance to the campaign budget. Everything runs locally in DuckDB without ad account credentials.
 
-## Why This Project Exists
+## Build the warehouse
 
-Marketing teams often make budget and creative decisions from dashboards that depend on many upstream ad-platform feeds. When one platform changes a field, sends late data, or produces duplicates, downstream reporting can break quietly.
+From the repository root, create a Python environment and use the included [DuckDB profile](profiles.yml).
 
-This project shows how I would build the transformation layer that makes that data reliable.
-
-## What It Does
-
-- Loads sample paid media data from Meta, Google Ads, and TikTok-style CSV exports.
-- Stages each platform into a consistent naming convention.
-- Unifies campaign-level daily performance into one fact table.
-- Adds campaign metadata and budget pacing.
-- Defines dbt tests for uniqueness, accepted values, non-null keys, and metric sanity.
-- Includes investigation SQL for common data discrepancies.
-
-## Data Sources
-
-The included CSVs are small, privacy-safe sample extracts modeled after public marketing datasets and public analytics schemas:
-
-- [Google Analytics Sample Dataset for BigQuery](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset)
-- [Kaggle: Marketing Campaign Performance Dataset](https://www.kaggle.com/datasets/manishabhatt22/marketing-campaign-performance-dataset)
-- [Kaggle: PPC Campaign Performance Data](https://www.kaggle.com/datasets/aashwinkumar/ppc-campaign-performance-data)
-
-Real ad-platform exports from Meta, Google Ads, and TikTok usually require account credentials, so this repo keeps the runnable project offline while preserving realistic paid media fields.
-
-## Repo Structure
-
-```text
-.
-├── seeds/                 # Raw platform-style campaign extracts
-├── models/
-│   ├── staging/           # Platform-specific standardization
-│   └── marts/             # Reporting-ready dimensions and facts
-├── analyses/              # Ad hoc investigation SQL
-├── docs/                  # Data dictionary and runbook
-└── scripts/               # Lightweight project validation
-```
-
-## Core Models
-
-| Model | Purpose |
-| --- | --- |
-| `stg_meta_ads` | Standardizes Meta campaign export fields |
-| `stg_google_ads` | Standardizes Google Ads campaign export fields |
-| `stg_tiktok_ads` | Standardizes TikTok campaign export fields |
-| `fact_paid_media_daily` | Unified daily campaign performance table |
-| `dim_campaign` | Campaign metadata across platforms |
-| `mart_campaign_performance` | Analyst-ready reporting mart with pacing and efficiency metrics |
-
-## Skills Demonstrated
-
-- SQL transformations
-- dbt modeling and tests
-- Marketing analytics metrics: CTR, CPC, CPA, CVR, ROAS
-- Paid media data normalization
-- Data quality thinking
-- Documentation for non-technical stakeholders
-- GitHub-ready analytics engineering workflow
-
-## Quick Start
-
-Install dependencies:
-
-```bash
+```sh
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-Run the project with DuckDB:
-
-```bash
+python -m pip install -r requirements.txt
 dbt seed --profiles-dir .
 dbt run --profiles-dir .
 dbt test --profiles-dir .
 ```
 
-Run the lightweight validation script without dbt:
+For a quick check without dbt, run `python scripts/validate_project.py`. It reads the three sample exports, checks for duplicates and inconsistent metrics, and should report **18 unified campaign-day rows**.
 
-```bash
-python scripts/validate_project.py
+## Follow one campaign
+
+Open `marketing_analytics.duckdb` in a DuckDB client and run this query.
+
+```sql
+select
+    report_date,
+    spend_usd,
+    round(cpa_usd, 2) as daily_cpa,
+    target_cpa_usd,
+    cpa_status,
+    round(100 * budget_used_pct, 2) as budget_used_percent
+from mart_campaign_performance
+where platform = 'google_ads' and campaign_id = 'GOOG-C101'
+order by report_date;
 ```
 
-The repo also includes `seeds/meta_ads_public_conversion_sample.csv`, a 150-row normalized sample from the public Facebook ads conversion dataset mirror. To regenerate it:
+On April 1, the [Google Ads export](seeds/google_ads_daily.csv) records `2240500000` cost micros. That works out to **$2,240.50** in spend and **$5.44** per conversion across 412 conversions, below the $6 target. By April 3 the campaign has used **10.05%** of its $70,000 budget.
 
-```bash
-python scripts/fetch_public_facebook_ads_sample.py
-```
+I keep those time periods separate. CPA describes a single day here. Budget usage accumulates from the first available row, so a partial export can understate total spend.
 
-That file is not required for the core dbt run, because the default demo uses tiny platform-style seed files for fast review, but it gives reviewers a real public dataset sample they can inspect without network access.
+## How the models fit together
 
-## Business Impact
+| Layer | What to look for |
+| --- | --- |
+| [Staging views](models/staging/) | `stg_meta_ads`, `stg_google_ads` and `stg_tiktok_ads` translate platform fields to common dates, IDs, spend and counts. |
+| [Daily fact](models/marts/fact_paid_media_daily.sql) | One row per platform, campaign and date. CTR, CPC, conversion rate and CPA return `NULL` for a zero denominator. |
+| [Campaign dimension](models/marts/dim_campaign.sql) | Campaign metadata and the first and last dates in the exports. |
+| [Performance mart](models/marts/mart_campaign_performance.sql) | The daily fact joined to [budgets and CPA targets](seeds/campaign_budget.csv) by platform and campaign ID. |
 
-This warehouse helps marketing analysts trust campaign performance reporting by making platform-specific data consistent, testable, and easy to investigate when anomalies appear.
+The [schema tests](models/schema.yml) check keys, required fields and allowed values. [SQL tests](tests/) flag negative metrics, clicks above impressions and conversions above clicks. If a total looks wrong, start with the [investigation SQL](analyses/data_discrepancy_investigation.sql), [data dictionary](docs/data_dictionary.md) and [troubleshooting guide](docs/troubleshooting_runbook.md).
 
+Check platform-specific definitions before combining other metrics. For example, the Google Ads staging view maps view-through conversions into `video_views`, so I wouldn't sum that field across platforms.
 
+## Data sources
+
+The core exports are illustrative. For schema references, see the [Google Analytics sample](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset), [Marketing Campaign Performance](https://www.kaggle.com/datasets/manishabhatt22/marketing-campaign-performance-dataset) and [PPC Campaign Performance](https://www.kaggle.com/datasets/aashwinkumar/ppc-campaign-performance-data).
+
+I also included a [150-row Facebook conversion sample](seeds/meta_ads_public_conversion_sample.csv) with assigned dates and campaign names. Run `python scripts/fetch_public_facebook_ads_sample.py` to refresh it from the public mirror. The reporting models use the three daily exports above.
